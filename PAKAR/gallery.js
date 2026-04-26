@@ -98,16 +98,33 @@ function searchArt() {
 }
 
 // 4. Fitur Lightbox (Lihat Gambar Full)
-function openLightbox(imgUrl) {
-    const modal = document.getElementById('lightbox');
-    const modalImg = document.getElementById('modal-img');
-    modal.style.display = 'flex';
-    modalImg.src = imgUrl;
+// 1. Ambil elemen modal
+const modal = document.getElementById('imageModal');
+const modalImg = document.getElementById('imgFull');
+const closeBtn = document.getElementById('closeModal');
+
+// 2. Fungsi untuk membuka modal (panggil ini saat gambar/tombol 'lihat' diklik)
+function openLightbox(src) {
+    modal.style.display = "flex";
+    modalImg.src = src;
 }
 
+// 3. Fungsi tutup modal
 function closeLightbox() {
-    document.getElementById('lightbox').style.display = 'none';
+    modal.style.display = "none";
+    modalImg.src = ""; // Bersihkan src biar gak berat
 }
+
+// Event listener buat tombol tutup dan klik di area gelap
+closeBtn.onclick = closeLightbox;
+modal.onclick = (e) => {
+    if (e.target === modal) closeLightbox();
+};
+
+// 4. INTEGRASI KE DATA GOOGLE SHEETS
+// Di dalam loop data Sheets kamu, tambahkan event listener ke gambar:
+// Contoh:
+// imgElement.onclick = () => openLightbox(directLink);
 
 // 5. Fungsi Notifikasi (Sesuai permintaan)
 function showNotification(text) {
